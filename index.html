@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Toasted Cheese Co. | Gourmet Cheese on Toast</title>
+  <style>
+    :root {
+      --cheese: #f6c343;
+      --mature-cheddar: #d99025;
+      --toast: #8b4f24;
+      --cream: #fff7e6;
+      --charcoal: #252525;
+      --sage: #61735a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(37,37,37,0.9), rgba(139,79,36,0.85)), url('https://images.unsplash.com/photo-1528736235302-52922df5c122?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 2rem 8%;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--cheese);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .hero {
+      max-width: 720px;
+      padding: 5rem 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 620px;
+      margin-bottom: 2rem;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .btn-primary {
+      background: var(--cheese);
+      color: var(--charcoal);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    section {
+      padding: 5rem 8%;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 1rem;
+      color: var(--toast);
+    }
+
+    .section-intro {
+      max-width: 760px;
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 1.6rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      color: var(--toast);
+      margin-bottom: 0.5rem;
+      font-size: 1.35rem;
+    }
+
+    .price {
+      display: inline-block;
+      margin-top: 1rem;
+      font-weight: 900;
+      color: var(--mature-cheddar);
+      font-size: 1.15rem;
+    }
+
+    .highlight {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .highlight .section-title {
+      color: var(--cheese);
+    }
+
+    .highlight-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+
+    .highlight-card h3 {
+      color: var(--cheese);
+    }
+
+    .markets {
+      background: #fff0c8;
+    }
+
+    .market-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .market-item {
+      background: var(--white);
+      border-left: 8px solid var(--cheese);
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .story img {
+      width: 100%;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .contact {
+      background: var(--sage);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact .section-title {
+      color: var(--white);
+    }
+
+    form {
+      max-width: 640px;
+      margin: 2rem auto 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    footer {
+      background: var(--charcoal);
+      color: var(--white);
+      text-align: center;
+      padding: 1.5rem 8%;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">The Toasted <span>Cheese</span> Co.</div>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#markets">Markets</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Book Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Proper cheese on toast. Done beautifully.</h1>
+      <p>Gourmet toasted cheese, bold chutneys, artisan bread and enough molten cheddar to make a grown adult briefly believe everything is going to be fine.</p>
+      <div class="button-row">
+        <a class="btn btn-primary" href="#menu">View the Menu</a>
+        <a class="btn btn-secondary" href="#contact">Find Us / Book Us</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="story">
+      <div>
+        <h2 class="section-title">Comfort food with a bit of class.</h2>
+        <p class="section-intro">We take the humble cheese on toast and give it the treatment it deserves: great bread, proper cheese, punchy condiments and crisp golden edges. Simple food, made with care, served hot from the stall.</p>
+        <p>Based in and around Reading, we pop up at local markets, events, food fairs and private gatherings. Think British comfort food, street-food speed and just enough poshness to make your nan suspicious.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=1200&q=80" alt="Golden grilled cheese toastie" />
+    </div>
+  </section>
+
+  <section id="menu" class="highlight">
+    <h2 class="section-title">Our Toasted Menu</h2>
+    <p class="section-intro">A rotating menu of classic and gourmet cheese on toast, with seasonal specials and cheese-led sides.</p>
+
+    <div class="grid">
+      <div class="card highlight-card">
+        <h3>The Classic</h3>
+        <p>Mature cheddar, buttered sourdough and a dash of Worcestershire sauce. No nonsense. No apologies.</p>
+        <span class="price">£5.50</span>
+      </div>
+
+      <div class="card highlight-card">
+        <h3>The Welsh-ish Rarebit</h3>
+        <p>Cheddar, mustard, ale, Worcestershire and paprika on toasted bloomer. Big flavour, tiny ego.</p>
+        <span class="price">£6.50</span>
+      </div>
+
+      <div class="card highlight-card">
+        <h3>Truffle Shuffle</h3>
+        <p>Gruyère, cheddar, mushrooms, thyme and a whisper of truffle oil on sourdough.</p>
+        <span class="price">£7.50</span>
+      </div>
+
+      <div class="card highlight-card">
+        <h3>Blue & Fig</h3>
+        <p>Stilton, fig chutney, walnuts and honey. Sweet, salty and dangerously grown-up.</p>
+        <span class="price">£7.00</span>
+      </div>
+
+      <div class="card highlight-card">
+        <h3>Firecracker</h3>
+        <p>Cheddar, Monterey Jack, pickled jalapeños and chipotle mayo. Bring napkins. Possibly courage.</p>
+        <span class="price">£6.75</span>
+      </div>
+
+      <div class="card highlight-card">
+        <h3>Brie Mine</h3>
+        <p>Brie, cranberry, caramelised onion and rosemary on baguette-style toast.</p>
+        <span class="price">£6.75</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Also on the stall</h2>
+    <p class="section-intro">Because sometimes cheese on toast needs a mate.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Soup & Toastie Deal</h3>
+        <p>Seasonal soup with a half toastie. Ideal for winter markets and people who say “I’ll just have something light” before ordering cheese.</p>
+      </div>
+      <div class="card">
+        <h3>Cheese Boards to Go</h3>
+        <p>Small artisan cheese boxes with crackers, chutney and pickles. Great for gifts, picnics and pretending you planned dinner.</p>
+      </div>
+      <div class="card">
+        <h3>Chutneys & Pickles</h3>
+        <p>Onion marmalade, chilli jam, fig chutney, gherkins and seasonal specials.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="markets" class="markets">
+    <h2 class="section-title">Find us around Reading</h2>
+    <p class="section-intro">We are aiming to trade at local markets, community events and food fairs across Reading and the surrounding area.</p>
+    <div class="market-list">
+      <div class="market-item">Reading town centre markets</div>
+      <div class="market-item">Caversham community events</div>
+      <div class="market-item">Wokingham food markets</div>
+      <div class="market-item">Newbury market days</div>
+      <div class="market-item">Local festivals and private events</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Why cheese on toast?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Fast</h3>
+        <p>Hot, fresh food served quickly — perfect for lunchtime markets and busy event crowds.</p>
+      </div>
+      <div class="card">
+        <h3>Flexible</h3>
+        <p>Classic, spicy, vegetarian, premium and seasonal versions can all work from the same simple base.</p>
+      </div>
+      <div class="card">
+        <h3>Memorable</h3>
+        <p>Everyone understands cheese on toast. The trick is making it good enough that they tell someone else.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Book the stall</h2>
+    <p>Interested in having us at your market, office lunch, wedding evening food, private party or festival?</p>
+
+    <form>
+      <input type="text" name="name" placeholder="Your name" />
+      <input type="email" name="email" placeholder="Email address" />
+      <select name="enquiry-type">
+        <option value="">What are you interested in?</option>
+        <option>Market pitch</option>
+        <option>Private event</option>
+        <option>Festival / food fair</option>
+        <option>Cheese board order</option>
+      </select>
+      <textarea name="message" placeholder="Tell us what you have in mind"></textarea>
+      <button class="btn btn-primary" type="submit">Send Enquiry</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 The Toasted Cheese Co. | Gourmet cheese on toast in and around Reading</p>
+  </footer>
+</body>
+</html>
